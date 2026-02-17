@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <h1>{{ title }}</h1>
+    <form action="{{ action_url }}" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>مشخصات شرکت</legend>
+            <input type="text" name="name" placeholder="نام شرکت" value="{{ company.name if company else '' }}" required>
+            <input type="text" name="address" placeholder="آدرس" value="{{ company.address if company else '' }}">
+            <input type="text" name="postal_code" placeholder="کدپستی" value="{{ company.postal_code if company else '' }}">
+        </fieldset>
+        <fieldset>
+            <legend>مدیرعامل و اعضا هیات مدیره</legend>
+            <input type="text" name="ceo" placeholder="مدیرعامل" value="{{ company.ceo if company else '' }}">
+            <input type="text" name="board" placeholder="اعضا هیات مدیره" value="{{ company.board if company else '' }}">
+        </fieldset>
+        <fieldset>
+            <legend>یوزر و پسوردها</legend>
+            <input type="text" name="tax_user" placeholder="یوزر مالیاتی" value="{{ company.tax_user if company else '' }}">
+            <input type="password" name="tax_pass" placeholder="پسورد مالیاتی" value="{{ company.tax_pass if company else '' }}">
+            <input type="text" name="insurance_user" placeholder="یوزر بیمه" value="{{ company.insurance_user if company else '' }}">
+            <input type="password" name="insurance_pass" placeholder="پسورد بیمه" value="{{ company.insurance_pass if company else '' }}">
+        </fieldset>
+        <fieldset>
+            <legend>لوگو و توضیحات</legend>
+            <input type="file" name="logo">
+            <textarea name="description" placeholder="توضیحات">{{ company.description if company else '' }}</textarea>
+        </fieldset>
+        <button type="submit" class="btn submit">ثبت</button>
+    </form>
+</div>
+</body>
+</html>

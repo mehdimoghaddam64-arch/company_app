@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت شرکت‌ها</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <h1>لیست شرکت‌ها</h1>
+    <input type="text" id="search" placeholder="جستجو...">
+    <table id="companyTable">
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>لوگو</th>
+                <th>مدیرعامل</th>
+                <th>اعضا هیات مدیره</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td>{{ company.name }}</td>
+                <td>{% if company.logo_url %}<img src="{{ company.logo_url }}" class="logo">{% else %}-{% endif %}</td>
+                <td>{{ company.ceo }}</td>
+                <td>{{ company.board }}</td>
+                <td>
+                    <a href="/show/{{ company.id }}" class="btn show">نمایش</a>
+                    <a href="/edit/{{ company.id }}" class="btn edit">ویرایش</a>
+                    <a href="/delete/{{ company.id }}" class="btn delete">حذف</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/add" class="btn add">ثبت شرکت جدید</a>
+</div>
+<script src="/static/js/script.js"></script>
+</body>
+</html>
